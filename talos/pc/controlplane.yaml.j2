@@ -2,24 +2,24 @@
 machine:
   # ca merges as a unit; crt must be repeated alongside key
   ca:
-    crt: op://KubernetesPC/talos/MACHINE_CA_CRT
-    key: op://KubernetesPC/talos/MACHINE_CA_KEY
+    crt: {{ certs.os.crt }}
+    key: {{ certs.os.key }}
 cluster:
   # ca merges as a unit; crt must be repeated alongside key
   ca:
-    crt: op://KubernetesPC/talos/CLUSTER_CA_CRT
-    key: op://KubernetesPC/talos/CLUSTER_CA_KEY
+    crt: {{ certs.k8s.crt }}
+    key: {{ certs.k8s.key }}
   aggregatorCA:
-    crt: op://KubernetesPC/talos/CLUSTER_AGGREGATORCA_CRT
-    key: op://KubernetesPC/talos/CLUSTER_AGGREGATORCA_KEY
+    crt: {{ certs.k8saggregator.crt }}
+    key: {{ certs.k8saggregator.key }}
   etcd:
     advertisedSubnets:
       - 10.20.69.0/24
     ca:
-      crt: op://KubernetesPC/talos/CLUSTER_ETCD_CA_CRT
-      key: op://KubernetesPC/talos/CLUSTER_ETCD_CA_KEY
+      crt: {{ certs.etcd.crt }}
+      key: {{ certs.etcd.key }}
   serviceAccount:
-    key: op://KubernetesPC/talos/CLUSTER_SERVICEACCOUNT_KEY
+    key: {{ certs.k8sserviceaccount.key }}
 ---
 apiVersion: v1alpha1
 kind: KubeEtcdEncryptionConfig
@@ -29,7 +29,7 @@ config:
         - secretbox:
             keys:
               - name: key1
-                secret: op://KubernetesPC/talos/CLUSTER_SECRETBOXENCRYPTIONSECRET
+                secret: {{ secrets.secretboxencryptionsecret }}
         - identity: {}
       resources:
         - secrets

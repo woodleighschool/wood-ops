@@ -30,6 +30,20 @@ curl -fL --remove-on-error --retry 5 --retry-delay 5 --retry-all-errors --progre
 mise run //:log info "Downloaded Talos" version "$usage_version" schematic "$schematic"
 '''
 
+[tasks.gen-talosconfig]
+description = "Write the cluster's talosconfig context from its secrets bundle"
+run = '''
+cluster="$(mise run //:cluster)"
+secrets="$(mise run //talos:secrets "$cluster")"
+CONTEXT="$(talosctl gen config "$cluster" https://127.0.0.1:6443 --with-secrets /dev/stdin \
+    --output-types talosconfig --output - <<<"$secrets")"
+export CONTEXT
+[[ -f "$TALOSCONFIG" ]] || (umask 077 && echo "context: ${cluster}" >"$TALOSCONFIG")
+yq -i '.contexts *= (env(CONTEXT) | .contexts)' "$TALOSCONFIG"
+for n in $(mise run //talos:nodes "$cluster"); do mise run //talos:address "$cluster" "$n"; done |
+    xargs talosctl config endpoint --context "$cluster"
+'''
+
 [tasks.reboot-node]
 description = "Reboot a node"
 extends = "node"
@@ -48,14 +62,15 @@ usage = 'arg "<node>" help="Node to render the config for"'
 run = '''
 cluster="$(mise run //:cluster)"
 schematic="$(mise run //talos:schematic-id "$cluster" "$usage_node")"
+secrets="$(mise run //talos:secrets "$cluster")"
 role="controlplane"
 if [[ -f "${cluster}/nodes/workers/${usage_node}.yaml.j2" ]]; then
     role="workers"
 fi
 machine="$(mise run //:template machine.yaml.j2 -D "schematic=${schematic}")"
-cluster_patch="$(mise run //:template "${cluster}/cluster.yaml.j2")"
+cluster_patch="$(mise run //:template "${cluster}/cluster.yaml.j2" - <<<"$secrets")"
 role_patch="$(mise run //:template "${role}.yaml.j2")"
-cluster_role_patch="$(mise run //:template "${cluster}/${role}.yaml.j2")"
+cluster_role_patch="$(mise run //:template "${cluster}/${role}.yaml.j2" - <<<"$secrets")"
 node_patch="$(mise run //:template "${cluster}/nodes/${role}/${usage_node}.yaml.j2")"
 talosctl machineconfig patch <(printf '%s\n' "$machine") \
     -p @<(printf '%s\n' "$cluster_patch") \
@@ -120,6 +135,24 @@ cluster="$(mise run //:cluster)"
 addr="$(mise run //talos:address "$cluster" "$usage_node")"
 image="$(mise run //talos:machine-image "$cluster" "$usage_node")"
 talosctl --context "$cluster" -e "$addr" -n "$addr" upgrade -i "$image" -m powercycle --timeout=10m "${args[@]}"
+'''
+
+[tasks.validate]
+description = "Validate every node's config with a generated secrets bundle"
+run = '''
+secrets="$(talosctl gen secrets -o -)"
+firewall_ca="$(yq '.certs.os.crt | @base64d' <<<"$secrets" | sed 's/^/  /')"
+machine="$(minijinja-cli machine.yaml.j2 -D schematic=validate)"
+find . -path './*/nodes/*' -name '*.yaml.j2' ! -name '*.schematic.yaml.j2' | sort | while IFS=/ read -r _ cluster _ role node; do
+    cluster_patch="$(minijinja-cli "${cluster}/cluster.yaml.j2" - <<<"$secrets")"
+    role_patch="$(minijinja-cli "${role}.yaml.j2")"
+    cluster_role_patch="$(minijinja-cli "${cluster}/${role}.yaml.j2" - <<<"$secrets")"
+    node_patch="$(minijinja-cli "${cluster}/nodes/${role}/${node}")"
+    talosctl machineconfig patch /dev/stdin \
+        -p "${cluster_patch/"op://Kubernetes/ca-bundle/TRUST_CA_CERT"/"$firewall_ca"}" \
+        -p "$role_patch" -p "$cluster_role_patch" -p "$node_patch" <<<"$machine" |
+        talosctl validate --strict --mode metal --config /dev/stdin
+done
 '''
 
 [tasks.address]
@@ -187,3 +220,8 @@ run = '''
 schematic="$(mise run //talos:schematic-id "$usage_cluster" "${usage_node:-}")"
 mise run //:template machine.yaml.j2 -D "schematic=${schematic}" | yq -r -e 'select(.kind == "UnattendedInstallConfig") | .installer.image'
 '''
+
+[tasks.secrets]
+hide = true
+usage = 'arg "<cluster>"'
+run = 'op document get talos-secrets --vault "Kubernetes${usage_cluster^^}"'

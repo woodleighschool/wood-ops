@@ -1,20 +1,20 @@
 ---
 machine:
   ca:
-    crt: op://KubernetesPC/talos/MACHINE_CA_CRT
-  token: op://KubernetesPC/talos/MACHINE_TOKEN
+    crt: {{ certs.os.crt }}
+  token: {{ trustdinfo.token }}
 cluster:
   ca:
-    crt: op://KubernetesPC/talos/CLUSTER_CA_CRT
+    crt: {{ certs.k8s.crt }}
   clusterName: pc
   controlPlane:
     endpoint: https://10.20.69.5:6443
-  token: op://KubernetesPC/talos/CLUSTER_TOKEN
+  token: {{ secrets.bootstraptoken }}
 ---
 apiVersion: v1alpha1
 kind: DiscoveryIdentityConfig
-clusterID: op://KubernetesPC/talos/CLUSTER_ID
-clusterSecret: op://KubernetesPC/talos/CLUSTER_SECRET
+clusterID: {{ cluster.id }}
+clusterSecret: {{ cluster.secret }}
 ---
 apiVersion: v1alpha1
 kind: LinkConfig

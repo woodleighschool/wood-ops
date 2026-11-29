@@ -42,6 +42,16 @@ yq -N 'select(.kind == "HelmRelease") | .metadata.namespace + "/" + .metadata.na
 done
 '''
 
+[tasks.gen-secrets]
+description = "Replace a cluster's Talos secrets bundle in 1Password with a new one"
+usage = 'arg "<cluster>" help="Cluster to generate secrets for"'
+confirm = { message = "Replace the Talos secrets bundle for {{ usage.cluster }} in 1Password? It no longer matches the running cluster afterwards.", default = "no" }
+run = '''
+CLUSTER="$usage_cluster" mise run //:cluster >/dev/null
+secrets="$(talosctl gen secrets -o -)"
+op document edit talos-secrets - --vault "Kubernetes${usage_cluster^^}" <<<"$secrets"
+'''
+
 [tasks.nodes]
 hide = true
 usage = 'arg "<cluster>"'

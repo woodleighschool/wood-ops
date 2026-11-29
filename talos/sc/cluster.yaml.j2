@@ -3,20 +3,20 @@
 # active-backup bond. Secrets come from SC's 1Password vault.
 machine:
   ca:
-    crt: op://KubernetesSC/talos/MACHINE_CA_CRT
-  token: op://KubernetesSC/talos/MACHINE_TOKEN
+    crt: {{ certs.os.crt }}
+  token: {{ trustdinfo.token }}
 cluster:
   ca:
-    crt: op://KubernetesSC/talos/CLUSTER_CA_CRT
+    crt: {{ certs.k8s.crt }}
   clusterName: sc
   controlPlane:
     endpoint: https://10.10.69.100:6443
-  token: op://KubernetesSC/talos/CLUSTER_TOKEN
+  token: {{ secrets.bootstraptoken }}
 ---
 apiVersion: v1alpha1
 kind: DiscoveryIdentityConfig
-clusterID: op://KubernetesSC/talos/CLUSTER_ID
-clusterSecret: op://KubernetesSC/talos/CLUSTER_SECRET
+clusterID: {{ cluster.id }}
+clusterSecret: {{ cluster.secret }}
 ---
 apiVersion: v1alpha1
 kind: BondConfig
