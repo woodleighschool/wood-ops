@@ -3,6 +3,7 @@ monorepo_root = true
 
 [env]
 FLATE_PATH = '{{config_root}}/kubernetes/clusters/sc'
+FLATE_SUPPLY = '{{config_root}}/kubernetes/flate-supply.yaml'
 KUBECONFIG = "{{config_root}}/kubeconfig"
 OP_ACCOUNT = "woodleigh-school.1password.com"
 MINIJINJA_CONFIG_FILE = "{{config_root}}/.minijinja.toml"
