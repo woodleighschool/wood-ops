@@ -5,6 +5,8 @@ kind: Component
 resources:
   # BGP to the Aruba CX core and the LoadBalancer address pool
   - ./networking.yaml
+  - ./grafanadashboard.yaml
+  - ./httproute.yaml
 patches:
   - # Nodes uplink through an active-backup bond
     patch: |-
@@ -24,3 +26,27 @@ patches:
         values:
           operator:
             replicas: 2
+  - patch: |-
+      apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      metadata:
+        name: cilium
+      spec:
+        values:
+          hubble:
+            enabled: true
+            eventBufferCapacity: "65535"
+            metrics:
+              dashboards:
+                enabled: true
+              enabled:
+                - drop:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+                - flow:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+                - icmp:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+                - tcp:labelsContext=source_namespace,destination_namespace;sourceContext=app|reserved-identity;destinationContext=app|reserved-identity
+              serviceMonitor:
+                enabled: true
+            relay:
+              enabled: true
+            ui:
+              enabled: true
