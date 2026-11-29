@@ -9,4 +9,5 @@ resources:
   - ./kube-prometheus-stack.yaml
   - ./namespace.yaml
   - ./prtgmpprobe.yaml
+  - ./talos-logs-relay.yaml
   - ./victoria-logs.yaml

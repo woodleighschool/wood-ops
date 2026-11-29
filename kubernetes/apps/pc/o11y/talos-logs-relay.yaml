@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: talos-logs-relay
+spec:
+  interval: 1h
+  path: ./kubernetes/apps/base/o11y/talos-logs-relay/app
+  postBuild:
+    substitute:
+      VICTORIA_LOGS_HOST: vlogs.woodleighschool.net
+      VICTORIA_LOGS_PORT: "443"
+      VICTORIA_LOGS_TLS: "on"
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: o11y

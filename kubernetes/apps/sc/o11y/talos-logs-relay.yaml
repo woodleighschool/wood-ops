@@ -9,6 +9,11 @@ spec:
     - name: victoria-logs
   interval: 1h
   path: ./kubernetes/apps/base/o11y/talos-logs-relay/app
+  postBuild:
+    substitute:
+      VICTORIA_LOGS_HOST: victoria-logs.o11y.svc.cluster.local
+      VICTORIA_LOGS_PORT: "9428"
+      VICTORIA_LOGS_TLS: "off"
   prune: true
   sourceRef:
     kind: GitRepository

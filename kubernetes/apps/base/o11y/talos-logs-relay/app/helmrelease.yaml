@@ -108,8 +108,9 @@ spec:
             Name http
             Alias victorialogs
             Match talos
-            Host victoria-logs.o11y.svc.cluster.local
-            Port 9428
+            Host ${VICTORIA_LOGS_HOST}
+            Port ${VICTORIA_LOGS_PORT}
+            tls ${VICTORIA_LOGS_TLS}
             URI /insert/jsonline?_msg_field=msg,content&_time_field=talos-time&_stream_fields=cluster,node,talos-service,facility
             Format json_lines
             Json_date_key false
