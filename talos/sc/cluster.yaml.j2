@@ -4,10 +4,6 @@
 machine:
   ca:
     crt: {{ certs.os.crt }}
-  logging:
-    destinations:
-      - endpoint: tcp://10.43.0.60:6050/
-        format: json_lines
   token: {{ trustdinfo.token }}
 cluster:
   ca:
@@ -44,11 +40,6 @@ kind: ResolverConfig
 nameservers:
   - address: 10.1.110.29
   - address: 10.1.110.30
----
-apiVersion: v1alpha1
-kind: KmsgLogConfig
-name: talos-logs-relay
-url: tcp://10.43.0.60:6050/
 ---
 apiVersion: v1alpha1
 kind: WatchdogTimerConfig

@@ -7,6 +7,10 @@ machine:
     apidCheckExtKeyUsage: true
     diskQuotaSupport: true
     rbac: true
+  logging:
+    destinations:
+      - endpoint: tcp://10.43.0.60:6050/
+        format: json_lines
 cluster: {}
 ---
 apiVersion: v1alpha1
@@ -41,6 +45,11 @@ interval: 168h0m0s
 apiVersion: v1alpha1
 kind: KernelModuleConfig
 name: nbd
+---
+apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: talos-logs-relay
+url: tcp://10.43.0.60:6050/
 ---
 apiVersion: v1alpha1
 kind: SysctlConfig
