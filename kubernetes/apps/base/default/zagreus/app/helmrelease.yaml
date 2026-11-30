@@ -53,7 +53,7 @@ spec:
           config.yaml: |-
             version: 1
             settings:
-              log_level: info
+              log_level: debug
               sync:
                 poll_interval: 24h
               terms:
