@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/zagreus
-              tag: 0.1.9@sha256:fbf8f3947af9ba0216aa022a2369963752d99545ed4d50b8842268352d0984aa
+              tag: 0.1.10@sha256:64c60eac339dc855e486769748169b4d3984257972e598f80029f24e2c053563
             args:
               - run
               - --config=/etc/zagreus/config.yaml
