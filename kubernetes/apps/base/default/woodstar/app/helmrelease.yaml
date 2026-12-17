@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/woodstar
-              tag: 0.12.4@sha256:be4f8a1ff3b9ecd48088ba9027e258da552a9a0a8588e30bb56cb0232d295c97
+              tag: 0.12.5@sha256:d12f84f2a4e5ce8d6ee8fcb0912913e2df593a83b94982f23b1f87290b5f2642
             env:
               TZ: Australia/Melbourne
               WOODSTAR_ENTRA_TRANSITIVE_GROUPS: true
