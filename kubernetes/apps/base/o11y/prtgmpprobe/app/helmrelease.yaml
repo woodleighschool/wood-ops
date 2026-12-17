@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: docker.io/paessler/multi-platform-probe
-              tag: v3.10.0@sha256:78ffc8d67593de749817ff6fb16b6236e4844ea5694e37c08cc15aacac9800e2
+              tag: v4.3.0@sha256:81f392f4db69fc59b09f7a19c483c9af3a3812be757e82aec7cda9022d1bbf3f
             command: ["/opt/paessler/mpprobe/prtgmpprobe"]
             env:
               TZ: Australia/Melbourne
