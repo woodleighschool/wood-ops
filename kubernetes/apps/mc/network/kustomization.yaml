@@ -9,4 +9,5 @@ resources:
   - ./certificates.yaml
   - ./cloudflare-dns.yaml
   - ./cloudflare-tunnel.yaml
+  - ./envoy-gateway.yaml
   - ./namespace.yaml
