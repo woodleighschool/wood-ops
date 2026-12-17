@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/onomazo
-              tag: 0.2.1@sha256:92c6ff4556e0dc848217392e16cb1aa829141c21558561c6c1ce1805a1a76913
+              tag: 0.2.2@sha256:f275271dcffac5afe5836ad1601c38beabe51910760d498c17c44e5cb48960a4
             args:
               - run
               - --config=/etc/onomazo/config.yaml
