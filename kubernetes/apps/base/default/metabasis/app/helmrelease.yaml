@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/metabasis
-              tag: 4.0.1@sha256:aca968290c9db6bd3fc994a3c62cb03f2b5518b76d54804d4297e3aa831d450c
+              tag: 4.0.2@sha256:60e0ca6543f8594fc8f2a222a82c549ba17c14ba67825ac53325642750dbd7f0
             args:
               - run
               - --config=/etc/metabasis/config.yaml
