@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/sigweft
-              tag: 2.0.0@sha256:9f4b278238f3f2d9e3f249853793ef6072345fa4f40af655a2928d1b278f0b60
+              tag: 2.0.1@sha256:e318929bce908e44faf85286531c87aa099d8531a6bbc235a3750f76d5fd51de
             env:
               SIGWEFT_CONFIG: /config/sigweft.yaml
               SIGWEFT_URL: "https://{{ .Release.Name }}.woodleighschool.net"
