@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/jamf-user-sync
-              tag: 3.0.3@sha256:29bf5246f04b8426f3db1dffc5f18d74ca03390971d47436a6e22d29cd02968b
+              tag: 3.0.4@sha256:d2d35149759f2667b28eb763f79c58c6ba835a4904b16eab76332aca7e04eda5
             env:
               JAMF_HOST: wdm.jamfcloud.com
               LDAP_HOST: wdc01.woodleighschool.net
