@@ -21,7 +21,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/jamf-recovery-lock
-              tag: 3.1.2@sha256:02b880a1c389a73f13b9db7b9c59093b6dbcfae7c4d930a734a6de917ec14ab7
+              tag: 3.1.3@sha256:5c968298c71adc34dd56ff64b81bcc5222e7864cddc4317f2c2003b08c977b98
             env:
               PASSWORD_LENGTH: 10
               LOG_LEVEL: debug
