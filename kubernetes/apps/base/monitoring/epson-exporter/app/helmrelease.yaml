@@ -16,7 +16,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/epson-exporter
-              tag: 0.1.10@sha256:9f94aed2c50c9b324eab8c964cf7708482e185808a74b65758702ae86cabdd79
+              tag: 0.1.11@sha256:da4ca68cff80cd1298e0a5399dd71b4569f20880650d0b336d928f0fcb484d38
             env:
               TZ: Australia/Melbourne
             securityContext:
