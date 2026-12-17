@@ -16,7 +16,7 @@ spec:
           app:
             image:
               repository: ghcr.io/woodleighschool/selectronic-exporter
-              tag: 0.1.8@sha256:78c115d064077fbae43bd5fc87cb44e861087aa67f77627ea4789d1507997f76
+              tag: 0.1.9@sha256:3ca377a0ae64031bbcf7f129dfcd0315bffdab6ed5505cae725f0e5d2b6f7642
             env:
               TZ: Australia/Melbourne
             securityContext:
