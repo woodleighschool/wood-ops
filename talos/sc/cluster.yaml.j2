@@ -55,6 +55,12 @@ labels:
   topology.kubernetes.io/region: sc
 ---
 apiVersion: v1alpha1
+kind: RegistryMirrorConfig
+name: "*"
+endpoints:
+  - url: http://127.0.0.1:30020
+---
+apiVersion: v1alpha1
 kind: TrustedRootsConfig
 name: firewall-ca
 certificates: |-
