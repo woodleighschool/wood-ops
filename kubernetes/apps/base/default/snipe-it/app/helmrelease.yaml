@@ -16,7 +16,7 @@ spec:
           app:
             image:
               repository: docker.io/snipe/snipe-it
-              tag: v8.8.7-alpine@sha256:bf5cdcb64c0a6d2ea9bfac3b2e7a5da9510eef840de7ae516cb1725365e0bab7
+              tag: v8.8.8-alpine@sha256:b59b95cbd9ba7c3e5536f39266b2935b3365b78f5e620fbb6fd1f8a04b6b179a
             env:
               ALLOW_BACKUP_DELETE: "false"
               ALLOW_DATA_PURGE: "true"
